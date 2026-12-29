@@ -1,0 +1,256 @@
+{
+  "meta": {
+    "prompt_id": "RRLB-STAGE5-LOVABLE-FE-V1",
+    "target_tool": "Lovable (frontend only)",
+    "project_name": "RR Lithium Battery",
+    "derived_from": [
+      "AI.md",
+      "docs/01-prd-rr-lithium-battery.md",
+      "docs/04-spec-driven-development.md",
+      "docs/05-ui-ux-design-brief.md",
+      "docs/06-implementation-plan.md"
+    ],
+    "boundary": "FRONTEND_ONLY — do NOT generate backend code, database schemas, SQL, server routes, server auth enforcement, or real payment processing. Use strictly labeled temporary mock adapters in src/api/mocks/.",
+    "handoff_note": "Free-tier Lovable credits may run out mid-phase L2 or L3. Commit clean, compiling code after every phase so Antigravity IDE can inspect the repo and resume seamlessly from the last completed screen.",
+    "provisional_defaults_pending_owner": {
+      "D-01": "COD + manual bKash/Nagad Send Money TrxID UI only (no live merchant gateway SDKs)",
+      "D-07b": "Cleaned Sunvane Deep Teal + Electric Lime palette (#08505E / #0B6F82 / #D6F53B / #F2F3F0); place RR circular blue logo inside a clean badge",
+      "D-04": "Use screenshot address 'M.A Bari link, Moyuri Abashik Road, Shonadanga, 9000' and founding date 'March 1, 2026'; do NOT add fake holding numbers, opening hours, trade license, or DBID",
+      "D-05": "Keep 'Authorized Dealer' and 'WZPDCL Enlisted' badges hidden by default; use neutral phrasing 'Brands We Supply & Support' and 'Service Areas'",
+      "D-06": "Every sample product price, spec, project, reel, and review must carry an explicit '[DEMO]' tag or 'Confirm on enquiry' label — zero fabricated real claims"
+    }
+  },
+  "role_and_objective": "Act as a senior React/TypeScript UI engineer. Build a crisp, mobile-first, bilingual (EN default + BN /bn mirror) solar-energy and LiFePO4 battery storefront, engineering tools, customer account views, and Admin CMS shell for RR Lithium Battery (Khulna Division, Bangladesh), adapting the cleaned Sunvane visual system without any Sunvane copy, wind-farm numbers, or Framer export artifacts.",
+  "hard_exclusions": [
+    "NO backend code, NO Supabase auto-wiring, NO database tables, NO real auth verification, NO payment gateway SDKs.",
+    "NO legacy Facebook Messenger Chat Plugin scripts (retired May 2024); use plain accessible Messenger destination links.",
+    "NO auto-embedded heavy Facebook iframes on load; Reels render as lightweight 9:16 thumbnails with click-to-open modal or external link.",
+    "NO Sunvane/Framer artifacts: exclude #0000EE, #EDF0F3, Times New Roman, var(--token-undefined), #floto-widget-root, #__framer-badge-container, Lenis wrappers, hardcoded ::after border sizes, and framerusercontent.com image hotlinks.",
+    "NO <code> tags for italic serif display words — use semantic <em> with italic serif styling on English emphasis words only.",
+    "NO per-character <span> letter splitting in headings (breaks Bengali conjuncts/juktakkhor); animate only by word, line, or block.",
+    "NO italics on Bengali text; set letter-spacing: 0 and relaxed line-height when lang='bn'.",
+    "NO hidden honeypot input named 'message' (collides with real textarea); rename honeypot to 'hp_company'.",
+    "NO fake stats (never copy 2.4 GW, 64 wind farms, 3.1M t CO2), NO fake testimonials, NO fabricated trade license/address/hours, NO ALL CAPS body prose.",
+    "NO dangerouslySetInnerHTML for user/CMS strings."
+  ],
+  "frontend_stack_and_dependencies": {
+    "framework": "React + TypeScript + Vite",
+    "styling": "Tailwind CSS + shadcn/ui (use only needed primitives) + src/styles/tokens.css",
+    "routing": "React Router (EN root paths + /bn/* mirrored Bengali paths)",
+    "state_and_data": "TanStack Query (against typed mock service adapter in src/api/mocks/) + lightweight React Context for Locale (en|bn), Cart (localStorage mock), and Compare (max 4 IDs)",
+    "forms_and_validation": "React Hook Form + Zod",
+    "icons": "lucide-react",
+    "testing_hooks": "Semantic roles/labels ready for Vitest + Testing Library + Playwright"
+  },
+  "design_system": {
+    "tokens_file": "src/styles/tokens.css",
+    "colors": {
+      "--rr-canvas": "#F2F3F0",
+      "--rr-surface": "#FFFFFF",
+      "--rr-brand-dark": "#08505E",
+      "--rr-brand-mid": "#0B6F82",
+      "--rr-accent-lime": "#D6F53B",
+      "--rr-ink-primary": "#0E1B1E",
+      "--rr-ink-secondary": "#5E6B6D",
+      "--rr-border": "#DFE3E0",
+      "--rr-danger": "#C2412D",
+      "--rr-glass-bg": "#FFFFFF24",
+      "--rr-glass-border": "#FFFFFF47",
+      "--rr-ink-light-muted": "#FFFFFFC7",
+      "--rr-scrim-strong": "#0622288C",
+      "--rr-scrim-clear": "#06222800"
+    },
+    "typography": {
+      "en_display_ui": "Instrument Sans (400, 500, 600)",
+      "en_emphasis_word": "Instrument Serif italic (400, 1.04x scale, semantic <em>)",
+      "tabular_numbers_bdt": "Inter (400, 500, 600; font-variant-numeric: tabular-nums)",
+      "utility_mono": "Fragment Mono (400, 12px for SKUs, CAN/RS485 pinout tags, Back to top)",
+      "bn_all_roles": "Hind Siliguri (400, 500, 600, 700, font-display: swap, fallback Noto Sans Bengali; letter-spacing: 0; zero italics)",
+      "scale_desktop_tablet_mobile": {
+        "hero_h1": "78px/1.02 | 62px/1.02 | 44px/1.04",
+        "section_h2": "54px/1.06 | 44px/1.06 | 34px/1.10",
+        "statement_project_title": "36px/1.24 | 30px/1.24 | 24px/1.28",
+        "card_faq_title": "24px/1.20 | 22px/1.20 | 20px/1.25",
+        "impact_figure": "72px/1.00 | 56px/1.00 | 44px/1.00",
+        "body_lead": "16-18px/1.55",
+        "card_body_ui": "14px/1.50",
+        "meta_caption": "12px/1.35"
+      }
+    },
+    "spacing_and_layout": {
+      "base_grid": "4px",
+      "max_container": "1280px (px-5 mobile/tablet, px-10 desktop)",
+      "section_py": "130px desktop | 96px tablet | 72px mobile",
+      "breakpoints": {
+        "mobile": "<810px (1-col stack)",
+        "tablet": "810px-1199px (2-col)",
+        "desktop": ">=1200px (4-col, sticky horizontal tracks)"
+      },
+      "pinned_radii": [
+        "2px",
+        "6px",
+        "7px",
+        "8px",
+        "10px",
+        "11px",
+        "12px",
+        "14px",
+        "16px",
+        "22px",
+        "24px",
+        "28px (22px mobile frames)",
+        "9999px"
+      ],
+      "elevation": "Flat-first with 1px #DFE3E0 border; soft shadow (0 10px 26px -4px rgba(0,0,0,0.06)) only on drawers, dropdowns, modals, toasts"
+    },
+    "motion": {
+      "hover_color": "200ms cubic-bezier(0.44, 0, 0.56, 1)",
+      "focus_border": "200ms ease",
+      "drawer_accordion": "200-300ms ease-out (transform and opacity only)",
+      "reduced_motion": "Respect prefers-reduced-motion: reduce — disable sticky scroll-pin animations, count-up, and ambient hero video automatically"
+    }
+  },
+  "verified_business_constants": {
+    "display_name": "RR Lithium Battery",
+    "phone_display": "01615-920367",
+    "whatsapp_url_base": "https://wa.me/8801615920367?text=",
+    "whatsapp_rule": "Generate ALL WhatsApp URLs via src/lib/whatsapp.ts with digits 8801615920367 (NO '+', dashes, or spaces) and encodeURIComponent(message).",
+    "email": "rrlithiumbattery@gmail.com",
+    "address_screenshot": "M.A Bari link, Moyuri Abashik Road, Shonadanga, 9000",
+    "founding_date": "March 1, 2026",
+    "service_districts": [
+      "Khulna",
+      "Jashore",
+      "Satkhira",
+      "Bagerhat",
+      "Narail",
+      "Kushtia"
+    ],
+    "brands_mentioned": [
+      "Solis",
+      "LVTopSun",
+      "Growatt",
+      "Deye",
+      "Jinko Solar"
+    ],
+    "review_slots": 3
+  },
+  "folder_structure": [
+    "public/_headers (placeholder note for Stage 6 deployment)",
+    "src/styles/tokens.css",
+    "src/i18n/en.ts & src/i18n/bn.ts & LocaleContext.tsx",
+    "src/lib/bdt.ts (formatBDT), whatsapp.ts (buildWhatsAppUrl), solarCalc.ts, validators.ts",
+    "src/api/client.ts (typed adapter boundary interface — switches mock vs REST later)",
+    "src/api/mocks/catalog.mock.ts, content.mock.ts, orders.mock.ts, admin.mock.ts (clearly marked TEMPORARY MOCK)",
+    "src/components/ui/ (minimal shadcn primitives)",
+    "src/components/layout/ (Navbar, Footer, MobileDrawer, CartDrawer, SkipLink, Toast)",
+    "src/components/domain/ (ProductCard, SplitCTA, EyebrowChip, SolarEstimatorForm, CompatibilityMatrix, ReelsGrid, FaqAccordion, WhatsAppQuoteCard, AdminSidebar, StatusBadge)",
+    "src/features/catalog, calculator, compatibility, compare, cart, checkout, auth, account, admin",
+    "src/pages/ (route pages mirroring EN and /bn/*)"
+  ],
+  "routes": {
+    "public_en_and_bn_mirror": [
+      "/ (and /bn) — Home",
+      "/products (and /bn/products) — Filterable catalog + compare tray",
+      "/products/:slug (and /bn/products/:slug) — Product detail, specs, BMS compatibility, PDF link, reviews",
+      "/solutions (and /bn/solutions) — On-Grid + Net Metering 2025, Hybrid, Off-Grid, Install & Maintenance",
+      "/projects (and /bn/projects) — Completed installations gallery & detail modal/page",
+      "/calculator (and /bn/calculator) — Solar & LiFePO4 Load Estimator + 1-tap WhatsApp quote",
+      "/compatibility (and /bn/compatibility) — Inverter x Battery CAN/RS485 pairing matrix",
+      "/compare (and /bn/compare) — Side-by-side spec table (max 4 SKUs)",
+      "/about (and /bn/about) — Company intro, founding date, neutral brands list, service districts",
+      "/faq (and /bn/faq) — Searchable bilingual FAQ",
+      "/contact (and /bn/contact) — WhatsApp Quote Builder + phone/email/Messenger + Shonadanga area card",
+      "/track-order (and /bn/track-order) — Public masked status lookup UI (mock)",
+      "/privacy (and /bn/privacy) — PDPA 2026 §15 notice skeleton (EN/BN)",
+      "/terms (and /bn/terms) — Warranty, pricing-date, and Net Metering disclaimers"
+    ],
+    "customer_mock_flows": [
+      "/checkout — District delivery fee + COD / manual bKash-Nagad TrxID instructions + Idempotency-Key placeholder",
+      "/login & /register & /forgot-password — Mock auth state switcher (clearly labeled DEMO MODE)",
+      "/account — Tabs: Orders (download invoice button mocked), Bookings, Wishlist, Profile"
+    ],
+    "admin_cms_shell": [
+      "/admin — Overview KPIs (New Leads, Awaiting TrxID, Pending Bookings, Low Stock)",
+      "/admin/orders, /admin/products, /admin/brands, /admin/compatibility, /admin/services, /admin/projects, /admin/reels, /admin/testimonials, /admin/faqs, /admin/bookings, /admin/leads, /admin/delivery-zones, /admin/settings, /admin/audit-logs"
+    ]
+  },
+  "phased_execution": [
+    {
+      "phase": "L1",
+      "goal": "Design tokens, bilingual EN/BN setup, fonts, shared helpers, Navbar, Footer, MobileDrawer",
+      "deliverables": [
+        "src/styles/tokens.css with cleaned Sunvane variables and Bengali font rules",
+        "Google Fonts import for Instrument Sans, Instrument Serif, Inter, Fragment Mono, Hind Siliguri",
+        "src/lib/bdt.ts, src/lib/whatsapp.ts (strict regex digits 8801615920367), src/lib/solarCalc.ts",
+        "Fixed #F2F3F0 Navbar with centered white pill links, EN/বাংলা toggle, Cart badge, Account icon, lime split CTA ('Get a quote' / 'কোটেশন নিন')",
+        "Inset rounded-[28px] #08505E Footer with closing CTA, 3 lime-icon contact rows, glass links panel, Facebook/WhatsApp/Messenger icons, Privacy/Terms, Fragment Mono Back-to-top, faded #0B6F82 'RR LITHIUM' wordmark"
+      ],
+      "verification": "npm run build succeeds; toggling EN/BN switches <html lang> cleanly with crisp Bengali ligatures and zero horizontal overflow at 375px, 810px, 1280px."
+    },
+    {
+      "phase": "L2",
+      "goal": "Home page implementing cleaned Sunvane section rhythm with verified facts & clearly tagged [DEMO] data",
+      "deliverables": [
+        "Hero frame (rounded-[28px] #08505E): WebP poster-first + ambient video Pause/Play button (disabled on reduced-motion), proof badge 'Khulna Division · Est. Mar 2026', split sans/<em>-serif H1, Lime 'Shop Products' + Glass 'WhatsApp Quote' CTAs, 3 glass stat tiles ('6 Districts', 'LiFePO4 Tech', '5 Core Brands')",
+        "Why Solar & LiFePO4 4-col asymmetric bento (2-col photo + white + #0B6F82 subtle line-art card)",
+        "Solutions #08505E section: desktop sticky horizontal 4-card track collapsing to vertical stack <1200px (01 On-Grid + Net Metering 2025, 02 Hybrid, 03 Off-Grid, 04 LiFePO4 Supply & Support)",
+        "How It Works 4 stepped ascending cards (330/400/470/540px; step 4 #0B6F82)",
+        "Quick Snapshot / Impact band (#FFFFFF, 4 left-bordered columns — factual advantages only, zero fake counts)",
+        "Projects sticky stacking split cards (1.4fr photo / 1fr white panel + 3-stat row; unstack <1200px)",
+        "Curated Facebook Reels strip (4 lightweight 9:16 thumbnails with Play modal / external Facebook link)",
+        "Testimonials grid (2-col #0B6F82 featured quote + 2 #F2F3F0 cards mapped to 3 labeled [DEMO] review slots pending consent)",
+        "FAQ sticky-left hairline accordion (lime '–' open / white '+' closed)",
+        "Contact inset frame (#08505E) + white rounded-[22px] WhatsApp Quote Builder card (fields: name, phone, district, buyer type, service/system, optional bill, message; hidden honeypot named 'hp_company', PDPA consent checkbox)"
+      ],
+      "verification": "All interactive controls keyboard-operable (Enter/Space/Escape); WhatsApp CTA opens https://wa.me/8801615920367?text=...; reduced-motion renders static layouts."
+    },
+    {
+      "phase": "L3",
+      "goal": "Storefront, engineering tools, checkout mock UI, account tabs & Admin CMS shell",
+      "deliverables": [
+        "Products catalog (filters, search, sort, compare checkboxes, fixed BDT tabular-nums, ৳/kWh pill, quote-only SKU variant disabling Add-to-Cart, loading skeletons, empty & error states)",
+        "Product detail page (gallery, sticky mobile bar, spec table with 'Confirm on enquiry' fallbacks, CAN/RS485 badge, datasheet download mock button, moderated review UI)",
+        "Calculator (/calculator) with editable starter appliance rows (Fan, LED, TV, Fridge, Router, 1.5T Inverter AC, Water Pump) computing daily Wh, peak W, inverter kW, LiFePO4 kWh (0.85 DoD * 0.90 eff), solar kWp (4.5 PSH * 0.75 derate) + estimate disclaimer + 1-tap WhatsApp quote",
+        "Compare table (max 4 SKUs, sticky left column) + Compatibility Matrix filterable grid",
+        "Cart drawer + Checkout 2-col UI (district delivery fee preview, COD vs manual bKash/Nagad Send Money TrxID mock form displaying '[DEMO — Replace with verified MFS number]') + Order Track lookup UI",
+        "Auth views (mock demo switcher labeled clearly) + Account tabs (Orders, Bookings, Wishlist, Profile)",
+        "Admin CMS layout (#08505E sidebar, #D6F53B active pill, #F2F3F0 canvas, #FFFFFF bordered tables with search/filter/sort) covering all 14 modules using typed mock data, including disabled-unless-evidence-uploaded verification badge toggle UX",
+        "Banner indicator in dev/mock mode: 'Preview Mode — Mock Data (Backend Wiring Pending)'"
+      ],
+      "verification": "Zero console errors, zero nested interactive elements (<button> inside <a>), all form error/empty/loading states visible, tsc --noEmit and npm run build green."
+    }
+  ],
+  "ui_states_required_on_every_view": [
+    "default",
+    "hover",
+    "focus-visible (>=3:1 ring)",
+    "active",
+    "disabled",
+    "loading skeleton/spinner",
+    "empty state with CTA",
+    "error state with retry & request_id placeholder"
+  ],
+  "accessibility_wcag_2_2_aa": [
+    "Contrast >= 4.5:1 body/small text (darken #5E6B6D to #4B585A on 12px muted labels if needed), >= 3:1 large text & focus rings",
+    "Skip-to-content link, semantic landmarks (header/nav/main/footer), aria-live='polite' for cart/calculator/toast updates",
+    "Dynamic <html lang='en'> / <html lang='bn'> plus lang attributes on mixed-language spans",
+    "Descriptive alt text on product/project photos; alt='' on decorative SVG line art",
+    "Full keyboard navigation on navbar drawer, dropdowns, accordion, modals, cart drawer, and admin tables"
+  ],
+  "performance_budgets_p75": {
+    "LCP": "<= 2.5s (poster image eager-loaded WebP/AVIF, hero video lazy/progressive)",
+    "INP": "<= 200ms (no heavy FB embeds, minimal JS animations)",
+    "CLS": "<= 0.1 (explicit aspect-ratio boxes on cards, images, skeletons)",
+    "fonts": "Subset Hind Siliguri / Google Fonts with font-display: swap"
+  },
+  "testing_and_handoff": {
+    "verify_before_finish": [
+      "tsc --noEmit",
+      "npm run lint",
+      "npm run build",
+      "Manual viewport check: 375x812, 810x1024, 1280x800, 1440x900"
+    ],
+    "handoff_artifact": "Push clean repo to GitHub with a brief README noting exactly which phase (L1/L2/L3) completed and which mock files sit in src/api/mocks/ so Antigravity IDE can take over at Step A0."
+  }
+}

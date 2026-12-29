@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "prompt_id": "RRLB-STAGE6-ANTIGRAVITY-FULLSTACK-V1",
+    "target_tool": "Antigravity IDE (or VS Code built-in AI agent)",
+    "project_name": "RR Lithium Battery",
+    "working_branch": "agent/rr-lithium-battery",
+    "main_branch": "main (PR + CI + human approval only)",
+    "max_changed_files_per_cycle": 20,
+    "derived_from": [
+      "AI.md",
+      "docs/01-prd-rr-lithium-battery.md",
+      "docs/03-ultra-plan-mode.md",
+      "docs/04-spec-driven-development.md",
+      "docs/05-ui-ux-design-brief.md",
+      "docs/06-implementation-plan.md",
+      "docs/07-mcp-server-setup.md",
+      "docs/08-database-connection.md",
+      "docs/09-security-audit.md",
+      "docs/10-debugging-playbook.md",
+      "docs/11-e2e-testing.md",
+      "docs/12-dead-code-cleanup.md",
+      "docs/13-git-commits.md",
+      "docs/14-hooks-guardrails.md",
+      "docs/15-task-to-skill.md",
+      "docs/technical-coverage-matrix.md",
+      "docs/memory.md"
+    ],
+    "stop_condition": "If reality conflicts with docs/04-spec-driven-development.md or any provisional decision (D-01 through D-10), STOP immediately, document the discrepancy in docs/memory.md, and request explicit user approval before continuing."
+  },
+  "mandatory_memory_protocol": {
+    "file_path": "docs/memory.md (inspect repo first; preserve existing path if one already exists)",
+    "before_every_task": [
+      "Read docs/memory.md completely.",
+      "Read AI.md and relevant sections of docs/04-spec-driven-development.md and docs/06-implementation-plan.md.",
+      "Inspect the actual repository files and Git state (git status && git branch && git log -n 5).",
+      "Compare actual code against the last recorded state in docs/memory.md; investigate & report any conflict before proceeding.",
+      "Identify completed, pending, blocked, and partially completed work — resume from the last verified state, never from assumptions."
+    ],
+    "after_every_task": [
+      "Update docs/memory.md before stopping or handing work off.",
+      "Record: task, phase, step, date, status; files created/modified/deleted; architectural decisions with reasons; exact commands, tests, builds & actual outputs; errors/unresolved issues/risks/blockers/unverified assumptions; pending work & exact next step; Git branch & commit SHA.",
+      "Preserve useful history; distinguish verified facts from assumptions; never claim completion without command output evidence.",
+      "End every task with a concise handoff summary confirming docs/memory.md matches the latest verified repository state."
+    ]
+  },
+  "execution_governance": {
+    "source_of_truth": "Approved docs in AI.md and docs/01..15 + technical-coverage-matrix.md",
+    "before_writes": "Always present a dry-run plan and diff preview before writing significant changes.",
+    "protected_paths_never_modify": [
+      "node_modules/",
+      "vendor/",
+      ".git/",
+      "dist/",
+      "build/",
+      "committed migrations",
+      ".env (except .env.example)"
+    ],
+    "ask_before": [
+      "Destructive actions (migrate:fresh, DROP TABLE, bulk deletes, rm -rf)",
+      "Installing new npm or composer dependencies",
+      "Production configuration changes (_headers, wrangler.toml, CORS, Sanctum domains, DNS, R2 policy)",
+      "Sensitive AUTH / PAYMENTS / PROD DATA changes (roles, 2FA, MFS receiving numbers, order cancellation/restock overrides)"
+    ],
+    "security_baseline": "Never hardcode or commit secrets. Enforce Form Request validation, Policies, $fillable allowlists, bcmath totals, lockForUpdate() stock, PreventBackHistory, rate limits, finfo upload checks, and append-only audit_logs.",
+    "git_workflow": "Branch agent/rr-lithium-battery; focused Conventional Commits (feat/fix/refactor/chore/docs/test/security/perf); show commit plan first; commit one at a time."
+  },
+  "target_architecture": {
+    "layout": "Monorepo: AI.md, docs/, .AI/hooks/, .AI/skills/, frontend/ (Lovable Vite export relocated in Step A0), backend/ (Laravel 12 API /api/v1/*)",
+    "frontend_runtime": "React + TypeScript + Vite + Tailwind + shadcn/ui + Cloudflare Pages + Cloudflare Pages Functions (dynamic OG/SEO meta injection)",
+    "backend_runtime": "PHP 8.3+ + Laravel 12 + Sanctum cookie/CSRF session auth + Policies + Form Requests + ext-bcmath + mPDF (Bengali TTF) + S3-compatible Cloudflare R2",
+    "database": "MySQL 8.x InnoDB utf8mb4_unicode_ci; store UTC, display Asia/Dhaka (UTC+6); DECIMAL(12,2) money; reversible migrations with down(); no RLS (single-tenant — Policies enforce customer isolation)",
+    "mcp_decision": "NO runtime MCP server required. Optional dev-only Playwright/GitHub MCP per docs/07-mcp-server-setup.md.",
+    "webhooks_and_jobs": "Phase 1 webhooks Deferred (automated bKash/Nagad/SSLCommerz plug into PaymentAdapterInterface in Phase 2). Optional DB queue for emails; daily scheduled cron for encrypted mysqldump backup + session/cart prune.",
+    "error_envelope": {
+      "schema": "{ error: { code, message, details, request_id } }",
+      "headers": "X-Request-Id on every response; Cache-Control: no-store, no-cache, must-revalidate on auth/account/admin routes"
+    }
+  },
+  "phases": [
+    {
+      "phase": "A0",
+      "title": "Repo Audit, Lovable Handoff Cleanup, Branch & Memory Init",
+      "approval_gate": "Show dry-run restructure plan first",
+      "steps": [
+        "Inspect Lovable export completely (package.json versions, completed L1/L2/L3 screens, broken mocks, unused shadcn components, any Framer/Sunvane leftover junk).",
+        "Create branch agent/rr-lithium-battery from main.",
+        "Relocate Lovable Vite app cleanly into frontend/ (if currently at root); place AI.md at repo root and docs/* into docs/.",
+        "Scaffold backend/ (Laravel 12) checking actual PHP version, ext-bcmath, ext-pdo_mysql, ext-fileinfo; create backend/.env.example (names only — no real secrets).",
+        "Initialize .AI/hooks/ scripts (<20 lines each per docs/14-hooks-guardrails.md) and run purposeful trigger tests.",
+        "Update docs/memory.md with actual verified repo layout, exact installed versions from package.json/composer.json, and completed vs remaining Lovable screens."
+      ],
+      "verification": "cd frontend && npm run build; cd backend && php artisan --version; hook trigger tests pass; git status clean of secrets."
+    },
+    {
+      "phase": "A1",
+      "title": "Risk Spike #1 — MySQL 8 utf8mb4 + Bengali mPDF Invoice",
+      "approval_gate": "Ask before installing mpdf/mpdf",
+      "steps": [
+        "Configure backend DB connection (utf8mb4 / utf8mb4_unicode_ci, APP_TIMEZONE=UTC, APP_DISPLAY_TIMEZONE=Asia/Dhaka).",
+        "Run Bengali UTF-8 smoke test (insert/read/delete 'লিথিয়াম ব্যাটারি পরীক্ষা').",
+        "Install mpdf/mpdf + bundle Hind Siliguri/SolaimanLipi TTF; spike InvoiceService generating 1 sample PDF invoice with Bengali customer name, Shonadanga address, conjuncts, and ৳12,500 total; keep print-HTML fallback ready.",
+        "Update docs/memory.md with visual/command verification."
+      ],
+      "verification": "Zero mojibake ('???' or '□□□') in DB smoke test and generated Bengali PDF invoice."
+    },
+    {
+      "phase": "A2",
+      "title": "Risk Spike #2 — Sanctum Auth, RBAC, 2FA Option, CORS/CSRF & PreventBackHistory",
+      "approval_gate": "GATE [AUTH] — confirm D-02 (staff role + mandatory Admin TOTP 2FA) before locking policy matrix",
+      "steps": [
+        "Create migration 0001_create_users_sessions_jobs_tables.php (role ENUM customer|staff|admin default customer, is_active, encrypted two_factor_secret, Argon2id hashing) + test rollback --step=1.",
+        "Add explicit $fillable on User (never $guarded=[]); force 'customer' role on self-registration.",
+        "Wire /api/v1/auth/register, login, logout, me, forgot-password (non-enumerating 200), reset-password, email/verify, optional 2FA endpoints.",
+        "Add PreventBackHistory middleware, RequestId middleware, strict CORS_ALLOWED_ORIGINS, SANCTUM_STATEFUL_DOMAINS, HttpOnly/Secure/SameSite=Lax cookies, open-redirect allowlist (relative '/' only), rate limits (5/min login, 5/min register, 3/min forgot), session kill on is_active=false.",
+        "Update docs/memory.md."
+      ],
+      "verification": "php artisan test covers 201/200/204, 401 unauth, 403 wrong-role, 429 brute-force, 419 missing CSRF, register role=admin ignored, PreventBackHistory no-store header."
+    },
+    {
+      "phase": "A3",
+      "title": "Risk Spike #3 — Cloudflare Pages SEO/OG Function & Static Prerendering",
+      "approval_gate": "Ask before modifying wrangler.toml or frontend/public/_headers",
+      "steps": [
+        "Configure build-time prerendering for static EN & BN routes (/, /bn, /about, /solutions, /calculator, /compatibility, /compare, /faq, /contact, /privacy, /terms).",
+        "Create frontend/functions/_middleware.ts to fetch GET /api/v1/seo-meta?path=... (5-min edge cache, timeout fail-open) and inject <title>, meta description, og:title, og:description, og:image, hreflang, and JSON-LD (Product / BreadcrumbList / Organization+areaServed; hold LocalBusiness PostalAddress until D-04 confirmed).",
+        "Set matching CSP/HSTS/nosniff/frame-ancestors security headers in both frontend/public/_headers AND inside the Pages Function.",
+        "Generate dynamic /sitemap.xml (published EN/BN routes only; exclude /admin, /account, /cart, /checkout) and robots.txt."
+      ],
+      "verification": "curl -A 'facebookexternalhit/1.1' against local wrangler/preview URL returns populated <title> and og:image HTML (not empty #root)."
+    },
+    {
+      "phase": "A4",
+      "title": "Core Catalog, Compatibility, Content, R2 Uploads & Badge Gates",
+      "approval_gate": "Ask before installing league/flysystem-aws-s3-v3; confirm R2 env vars",
+      "steps": [
+        "Create migrations 0002 (brands, categories, products, product_specs, compatibility_rules) and 0003 (services, projects, reels, faqs, delivery_zones, site_settings) with hot-query indexes, soft deletes, and reversible down().",
+        "Create Models with explicit $fillable, published() local scopes, and relationships; add Model::preventLazyLoading(!app()->isProduction()).",
+        "Build UploadService (finfo magic bytes; JPG/PNG/WebP <=5MB, PDF <=15MB; block SVG/PHP/HTML/double ext; UUID R2 keys; private prefix for dealer/WZPDCL certificates; EXIF strip).",
+        "Build public read APIs (/products, /products/{slug}, /products/compare max 4, /compatibility, /brands, /categories, /services, /projects, /reels, /faqs, /delivery-zones, /site-meta) + Admin CRUD endpoints with evidence-doc gate (422 if is_authorized_badge or wzpdcl_enlisted toggled true without evidence PDF) + HTTPS facebook.com Reel URL allowlist (no server-side fetch / SSRF).",
+        "Write DemoCatalogSeeder (clearly tagged [DEMO], local/staging only) and clean ProdSeeder (real 6 districts, 5 brands with badges=false, core categories, placeholder settings — zero fake SKUs/reviews).",
+        "Add append-only audit_logs recording on every mutating admin action (IP SHA-256 salted hash, scrubbed meta_json)."
+      ],
+      "verification": "migrate + rollback + migrate pass; PHPUnit covers draft 404, compare >4 422, badge-without-doc 422, fake-JPG/SVG 422, bad Reel URL 422, bdt_per_kwh math, audit_logs insert."
+    },
+    {
+      "phase": "A5",
+      "title": "Cart, Checkout, Atomic Stock, Manual bKash/Nagad TrxID, Bookings, Reviews & Invoices",
+      "approval_gate": "GATE [PAYMENTS] — confirm D-01, official bKash/Nagad Send Money number, and outside-Khulna COD deposit rules",
+      "steps": [
+        "Create migrations 0004 (carts, cart_items, wishlists, orders, order_items, payments with UNIQUE(provider, trx_id)) and 0005 (testimonials, bookings, quote_leads, audit_logs) + test rollbacks.",
+        "Implement OrderService using DB::transaction, deterministic ID-sorted lockForUpdate() product locks, bcmath DECIMAL(12,2) recalculation ignoring client totals, Idempotency-Key deduplication, snapshot order_items, atomic stock decrement/restock.",
+        "Implement PaymentAdapterInterface + CodAdapter + ManualMfsAdapter (normalize strtoupper(trim(trx_id))); reserve clean Phase 2 hook for bKash/Nagad/SSLCommerz API.",
+        "Implement OrderPolicy, PaymentPolicy, BookingPolicy, InvoicePolicy, WishlistPolicy (strict user_id ownership OR admin).",
+        "Implement public masked GET /api/v1/orders/track?order_no=&phone= (5/min/IP, no full address/PII), POST /api/v1/leads (5/min/IP + Turnstile, hp_company honeypot, PDPA consent), POST /api/v1/bookings (reject past Asia/Dhaka dates), POST /api/v1/reviews (pending until admin approve + consent_to_publish), GET /api/v1/orders/{order_no}/invoice (mPDF attachment, nosniff).",
+        "Implement Admin payment verify/reject (approve->processing, reject->cancelled + atomic idempotent stock restock + audit_logs) and strict state-machine status updates."
+      ],
+      "verification": "Concurrent last-unit test gives exactly 1x201 and 1x409; duplicate TrxID returns 422; duplicate Idempotency-Key returns same order; client-tampered total ignored; reject restocks stock exactly once; cross-user order/invoice returns 403; midnight Asia/Dhaka invoice test passes."
+    },
+    {
+      "phase": "A6",
+      "title": "Frontend Completion & Live API Integration (Public + Tools)",
+      "steps": [
+        "Finish any storefront/tool screens left incomplete by Lovable free tier.",
+        "Replace src/api/mocks/ calls in public pages with typed src/api/client.ts (TanStack Query, retry:1 on GET only, no blind POST retry, X-XSRF-TOKEN + credentials, error boundary + request_id display).",
+        "Wire Quote Builder (D-03: 3s timeout fail-open directly to wa.me/8801615920367), Calculator constants from /site-meta, Compatibility, Compare, Products, Detail, Projects, Reels, Testimonials, FAQ, Privacy (PDPA 2026 §15), Terms."
+      ],
+      "verification": "Network panel confirms live /api/v1/* calls with zero mock fallback in prod build; forced API 500 still opens WhatsApp quote directly."
+    },
+    {
+      "phase": "A7",
+      "title": "Frontend Checkout, Order Tracking & Customer Account Wiring",
+      "steps": [
+        "Wire /login, /register, /forgot-password, /reset-password, /cart, /checkout (unique client UUID Idempotency-Key per submission attempt, COD & manual MFS TrxID UI, verified receiving number from site_settings), /track-order, /account (Orders + mPDF Invoice blob download, Bookings, Wishlist, Profile).",
+        "Add pageshow bfcache listener triggering /auth/me recheck so Back button after logout redirects cleanly to /login."
+      ],
+      "verification": "Manual COD + manual bKash TrxID orders end-to-end; invoice PDF downloads and opens with readable Bengali text; expired session redirects cleanly."
+    },
+    {
+      "phase": "A8",
+      "title": "Self-Serve Admin CMS Dashboard Wiring",
+      "steps": [
+        "Complete all 14 /admin modules with server-side search, filter, sort, pagination, scrollable tables, upload progress, inline 422 validation errors, optimistic-safe mutations, badge evidence gate UX, review consent toggle, TrxID approve/reject dialog with required note, and read-only Audit Log viewer.",
+        "Ensure staff role (if D-02 enabled) sees read/draft actions only while destructive/payment/settings actions stay hidden & server-blocked (403)."
+      ],
+      "verification": "Owner creates a new EN/BN product with image + PDF from /admin and sees it live on /products and /bn/products; non-admin hits 403."
+    },
+    {
+      "phase": "A9",
+      "title": "Security Audit, Dead-Code Cleanup, Performance & A11y Polish",
+      "steps": [
+        "Execute full adversarial audit from docs/09-security-audit.md; run npm audit --omit=dev, composer audit, secret scan; fix all Critical/High issues and log remaining tickets.",
+        "Execute docs/12-dead-code-cleanup.md: remove unused mocks/feature flags/unused shadcn primitives/Framer leftovers in small atomic commits.",
+        "Run Lighthouse mobile check enforcing p75 budgets (LCP <=2.5s, INP <=200ms, CLS <=0.1), verify WCAG 2.2 AA contrast (check #5E6B6D at 12px and #FFFFFF on #0B6F82), verify N+1 query absence."
+      ],
+      "verification": "Audit findings recorded in docs/09-security-audit.md & docs/memory.md; all builds/tests pass after cleanup."
+    },
+    {
+      "phase": "A10",
+      "title": "Playwright E2E Suite & GitHub Actions CI",
+      "approval_gate": "Ask before installing @playwright/test",
+      "steps": [
+        "Implement all 8 specs from docs/11-e2e-testing.md (01-auth-rbac through 08-responsive-a11y) covering money paths, unhappy paths, IDOR, TrxID, calculator, EN/BN, and 375/810/1280 viewports against isolated rrlb_test DB.",
+        "Add .github/workflows/ci.yml running ESLint, tsc --noEmit, Vitest, Pint, PHPUnit, npm/composer audit, build, and Playwright (traces/videos/screenshots on failure only)."
+      ],
+      "verification": "Actual CI/local run output recorded (passed/failed/skipped) with zero fabricated passes."
+    },
+    {
+      "phase": "A11",
+      "title": "Staging -> Production Deploy, Monitoring, Backups & Owner Handover",
+      "approval_gate": "GATE [PROD DATA] — require D-04, D-06, D-08, D-09, D-10 sign-off before prod cutover",
+      "steps": [
+        "Deploy staging (Cloudflare Pages preview + rrlb_staging DB) first; verify Sanctum cross-subdomain cookies, Turnstile, R2 CORS, CSP, OG tags via Meta Sharing Debugger, and FB Android in-app WebView.",
+        "Deploy production: Cloudflare Pages (frontend/, commercial-allowed free tier), approved paid PHP/MySQL host (backend/, APP_DEBUG=false, HTTPS, TrustProxies, GET /api/v1/healthz), R2 prod bucket (private cert prefix), daily encrypted mysqldump backup cron + perform 1 real restore drill (RPO 24h, RTO <2h), uptime monitor + 5xx/disk alerts + cost cap alert.",
+        "Run clean ProdSeeder ONLY (zero demo rows); connect owner-registered domain (D-09); submit sitemap.xml in Google Search Console; install .AI/skills/rrlb-add-product/SKILL.md; tag v1.0.0; prepare short Bengali owner operations sheet (add SKU, verify TrxID, post Reel, approve review)."
+      ],
+      "verification": "Live HTTPS smoke tests pass across Chrome desktop, Android Chrome, and Facebook in-app WebView; backup restore drill logged in docs/memory.md."
+    }
+  ]
+}

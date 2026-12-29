@@ -1,0 +1,88 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "./styles/tokens.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-rr-canvas: var(--rr-canvas);
+  --color-rr-surface: var(--rr-surface);
+  --color-rr-brand-dark: var(--rr-brand-dark);
+  --color-rr-brand-mid: var(--rr-brand-mid);
+  --color-rr-accent-lime: var(--rr-accent-lime);
+  --color-rr-ink-primary: var(--rr-ink-primary);
+  --color-rr-ink-secondary: var(--rr-ink-secondary);
+  --color-rr-border: var(--rr-border);
+  --color-rr-danger: var(--rr-danger);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #f2f3f0;
+  --foreground: #0e1b1e;
+  --card: #ffffff;
+  --card-foreground: #0e1b1e;
+  --popover: #ffffff;
+  --popover-foreground: #0e1b1e;
+  --primary: #08505e;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f3f0;
+  --secondary-foreground: #0e1b1e;
+  --muted: #f2f3f0;
+  --muted-foreground: #4b585a;
+  --accent: #d6f53b;
+  --accent-foreground: #0e1b1e;
+  --destructive: #c2412d;
+  --destructive-foreground: #ffffff;
+  --border: #dfe3e0;
+  --input: #dfe3e0;
+  --ring: #0b6f82;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--rr-canvas);
+    color: var(--rr-ink-primary);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--rr-brand-mid);
+    outline-offset: 2px;
+  }
+}

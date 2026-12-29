@@ -1,0 +1,161 @@
+/* RR Lithium Battery — Cleaned Sunvane Design Tokens (D-07b)
+ * Zero Framer/Sunvane artifacts: no #0000EE, #EDF0F3, Times New Roman, or var(--token-undefined).
+ */
+
+:root {
+  --rr-canvas: #f2f3f0;
+  --rr-surface: #ffffff;
+  --rr-brand-dark: #08505e;
+  --rr-brand-mid: #0b6f82;
+  --rr-accent-lime: #d6f53b;
+  --rr-accent-lime-hover: #c5e628;
+  --rr-ink-primary: #0e1b1e;
+  --rr-ink-secondary: #5e6b6d;
+  --rr-ink-muted-aa: #4b585a;
+  --rr-border: #dfe3e0;
+  --rr-danger: #c2412d;
+  --rr-glass-bg: rgba(255, 255, 255, 0.14);
+  --rr-glass-bg-hover: rgba(255, 255, 255, 0.22);
+  --rr-glass-border: rgba(255, 255, 255, 0.28);
+  --rr-ink-light-muted: rgba(255, 255, 255, 0.78);
+  --rr-scrim-strong: rgba(6, 34, 40, 0.72);
+  --rr-scrim-mid: rgba(6, 34, 40, 0.42);
+  --rr-scrim-clear: rgba(6, 34, 40, 0);
+
+  --rr-shadow-float: 0 10px 26px -4px rgba(0, 0, 0, 0.08);
+  --rr-ease-color: cubic-bezier(0.44, 0, 0.56, 1);
+
+  --rr-font-display: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --rr-font-serif: "Instrument Serif", Georgia, serif;
+  --rr-font-num: "Inter", "Instrument Sans", system-ui, sans-serif;
+  --rr-font-mono: "Fragment Mono", ui-monospace, SFMono-Regular, monospace;
+  --rr-font-bn: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--rr-canvas);
+  color: var(--rr-ink-primary);
+  font-family: var(--rr-font-display);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--rr-canvas);
+  color: var(--rr-ink-primary);
+  font-family: var(--rr-font-display);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Bengali typography contract: zero italics, zero letter-spacing, relaxed line-height */
+html[lang="bn"],
+html[lang="bn"] body,
+[lang="bn"] {
+  font-family: var(--rr-font-bn);
+  letter-spacing: 0 !important;
+  line-height: 1.6;
+}
+
+html[lang="bn"] h1,
+html[lang="bn"] h2,
+html[lang="bn"] h3,
+html[lang="bn"] h4,
+[lang="bn"] h1,
+[lang="bn"] h2,
+[lang="bn"] h3,
+[lang="bn"] h4 {
+  letter-spacing: 0 !important;
+  line-height: 1.32;
+}
+
+html[lang="bn"] em,
+html[lang="bn"] i,
+[lang="bn"] em,
+[lang="bn"] i {
+  font-style: normal !important;
+  font-family: var(--rr-font-bn) !important;
+}
+
+/* English display emphasis word */
+html[lang="en"] .rr-serif-em {
+  font-family: var(--rr-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.04em;
+  letter-spacing: -0.01em;
+}
+
+.rr-num {
+  font-family: var(--rr-font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.rr-mono {
+  font-family: var(--rr-font-mono);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.rr-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 1200px) {
+  .rr-container {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+.rr-section-py {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+@media (min-width: 810px) {
+  .rr-section-py {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .rr-section-py {
+    padding-top: 130px;
+    padding-bottom: 130px;
+  }
+}
+
+.rr-transition-color {
+  transition:
+    color 200ms var(--rr-ease-color),
+    background-color 200ms var(--rr-ease-color),
+    border-color 200ms var(--rr-ease-color),
+    opacity 200ms var(--rr-ease-color);
+}
+
+.rr-transition-transform {
+  transition:
+    transform 240ms ease-out,
+    opacity 240ms ease-out;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

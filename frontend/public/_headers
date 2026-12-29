@@ -1,0 +1,6 @@
+# Placeholder for Stage 6 Cloudflare Pages deployment (Step A9).
+# Security headers (CSP, HSTS, X-Content-Type-Options: nosniff, X-Frame-Options / frame-ancestors)
+# and cache policies will be finalized when backend API and Cloudflare R2 origins are wired.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

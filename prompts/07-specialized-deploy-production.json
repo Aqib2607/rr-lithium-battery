@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "prompt_id": "RRLB-SPEC-DEPLOY-PROD-V1",
+    "traceable_to": [
+      "docs/06-implementation-plan.md",
+      "docs/08-database-connection.md",
+      "docs/09-security-audit.md"
+    ],
+    "when_to_run": "Step A11 only — requires explicit D-04, D-06, D-08, D-09, D-10 owner sign-off"
+  },
+  "objective": "Execute staging-to-production deployment of RR Lithium Battery onto Cloudflare Pages (FE), paid PHP 8.3+/MySQL 8 host (BE), and Cloudflare R2, with backups, monitoring, domain binding, and owner handover.",
+  "phases": [
+    {
+      "phase": "DP1",
+      "action": "Verify pre-flight gates: owner-registered domain (D-09), owner-owned paid VPS/managed host (D-08), verified bKash/Nagad receiving number (D-01/D-06), real SKUs/consent-cleared reviews (D-06), WZPDCL/dealer docs for any enabled badge (D-05), PDPA 2026 notice populated."
+    },
+    {
+      "phase": "DP2",
+      "action": "Deploy staging first -> test Sanctum cross-subdomain cookies, CORS, Turnstile, R2 upload/CORS, CSP headers, and clean migrations. Obtain human 'go' for production."
+    },
+    {
+      "phase": "DP3",
+      "action": "Deploy production: APP_DEBUG=false, SESSION_SECURE_COOKIE=true, TrustProxies, run ProdSeeder ONLY (zero demo rows), verify GET /api/v1/healthz (200 ok), enable daily encrypted backup cron + uptime monitor + 5xx/disk alerts + cost cap alert, submit sitemap to GSC, tag Git v1.0.0."
+    },
+    {
+      "phase": "DP4",
+      "action": "Smoke-test production on desktop Chrome, Android Chrome, and Facebook Android in-app WebView (EN/BN switch, WhatsApp quote, catalog filter, test COD order cancelled/restocked cleanly). Deliver concise Bengali owner handbook (add product, verify TrxID, post Reel, approve review)."
+    }
+  ],
+  "verification": "Document live URLs, DNS/TLS status, backup cron verify, healthz output, and rollback target commit SHA in docs/memory.md (zero secrets stored!)."
+}

@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "prompt_id": "RRLB-SPEC-DB-AUDIT-V1",
+    "traceable_to": [
+      "docs/08-database-connection.md",
+      "docs/03-ultra-plan-mode.md",
+      "docs/10-debugging-playbook.md"
+    ],
+    "when_to_run": "After Step A5 and before Step A11 production launch"
+  },
+  "objective": "Audit MySQL 8 utf8mb4 schema integrity, query plans, migration rollbacks, stock race-condition locks, bcmath precision, Asia/Dhaka date boundaries, backups, and Bengali mPDF rendering.",
+  "phases": [
+    {
+      "phase": "D1",
+      "action": "Verify utf8mb4_unicode_ci collation across every table/column, FK constraints, soft deletes, hot-query indexes (run EXPLAIN on catalog filter, order history, TrxID lookup), and absence of N+1 queries (Model::preventLazyLoading)."
+    },
+    {
+      "phase": "D2",
+      "action": "Verify reversible migrate:rollback --step=1 on staging/local; run parallel checkout test on stock_qty=1 (expect exactly 1x201 and 1x409); test duplicate normalized TrxID rejection and idempotent reject-restock; verify midnight UTC vs Asia/Dhaka invoice dates."
+    },
+    {
+      "phase": "D3",
+      "action": "Generate sample Bengali+English mPDF invoice with conjuncts ('খুলনা সোনাডাঙ্গা লিথিয়াম ব্যাটারি') + '৳' symbol for human visual inspection. Execute encrypted mysqldump backup and 1 real restore into scratch DB."
+    }
+  ],
+  "verification": "Log EXPLAIN outputs, concurrency test output, restore-drill timing (RTO/RPO check), and visual PDF sign-off in docs/memory.md."
+}

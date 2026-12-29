@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "prompt_id": "RRLB-SPEC-E2E-V1",
+    "traceable_to": [
+      "docs/11-e2e-testing.md",
+      "docs/05-ui-ux-design-brief.md",
+      "docs/04-spec-driven-development.md"
+    ],
+    "when_to_run": "Step A10 (and before major releases)"
+  },
+  "objective": "Build and run Playwright E2E coverage across money paths, unhappy paths, IDOR isolation, bilingual EN/BN rendering, and WCAG 2.2 AA basics against isolated rrlb_test DB.",
+  "phases": [
+    {
+      "phase": "E1",
+      "action": "Confirm @playwright/test install (ask first) and isolated rrlb_test DB reset helper (strictly blocked outside testing env). Configure trace/screenshot/video on-failure-only."
+    },
+    {
+      "phase": "E2",
+      "action": "Implement specs 01-auth-rbac, 02-catalog-bilingual, 03-calculator-whatsapp, 04-checkout-cod-mfs, 05-admin-cms-verify, 06-idor-isolation, 07-bookings-reviews, 08-responsive-a11y using getByRole/getByLabel/text selectors only."
+    },
+    {
+      "phase": "E3",
+      "action": "Wire .github/workflows/ci.yml running lint, tsc, Vitest, Pint, PHPUnit, audits, build, and Playwright on desktop Chrome + Pixel 7 mobile."
+    }
+  ],
+  "explicit_blind_spots": [
+    "Real bKash/Nagad app transfers",
+    "Facebook third-party Reels playback & in-app WebView quirks (manual Android check)",
+    "Visual inspection of Bengali mPDF conjuncts",
+    "External manual pen-test"
+  ],
+  "verification": "Report actual passed/failed/skipped counts + trace path for any failure; update docs/memory.md."
+}

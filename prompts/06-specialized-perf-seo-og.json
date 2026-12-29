@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "prompt_id": "RRLB-SPEC-PERF-SEO-V1",
+    "traceable_to": [
+      "docs/05-ui-ux-design-brief.md",
+      "docs/04-spec-driven-development.md",
+      "docs/technical-coverage-matrix.md"
+    ],
+    "when_to_run": "Step A3 verification and Step A9/A11 pre-launch"
+  },
+  "objective": "Verify Core Web Vitals p75 mobile budgets, Bengali font subsetting, static prerendering, dynamic Open Graph previews for Facebook/WhatsApp sharing, XML sitemap, and schema hygiene.",
+  "phases": [
+    {
+      "phase": "P1",
+      "action": "Run Lighthouse mobile against /, /bn, /products, /products/:slug, /calculator. Check LCP <=2.5s, INP <=200ms, CLS <=0.1, WebP/AVIF image sizing, progressive hero video + poster, zero auto-loaded FB iframes, Hind Siliguri font-display:swap & weight subsetting."
+    },
+    {
+      "phase": "P2",
+      "action": "Verify raw HTML via curl -A 'facebookexternalhit/1.1' on static routes and dynamic /products/:slug & /projects/:slug Pages Functions (title, meta description, canonical, hreflang en/bn/x-default, og:image)."
+    },
+    {
+      "phase": "P3",
+      "action": "Verify sitemap.xml excludes /admin, /account, /cart, /checkout; verify JSON-LD emits Organization+areaServed ONLY (no incomplete PostalAddress/fake rating until D-04 confirmed). Test live links in Meta Sharing Debugger."
+    }
+  ],
+  "verification": "Record Lighthouse scores, bundle sizes, and curl OG output snippets in docs/memory.md."
+}

@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "prompt_id": "RRLB-SPEC-SECURITY-V1",
+    "traceable_to": [
+      "docs/09-security-audit.md",
+      "docs/04-spec-driven-development.md",
+      "docs/technical-coverage-matrix.md"
+    ],
+    "when_to_run": "Step A9 (pre-launch) and after any Auth/Payment/Upload change"
+  },
+  "objective": "Run an adversarial OWASP Top 10:2025 audit against the actual RR Lithium Battery repo, fix Critical/High vulnerabilities now, and ticket Medium/Low items.",
+  "phases": [
+    {
+      "phase": "S1",
+      "action": "Read docs/memory.md + scan repo (read-only): secrets/VITE_* leaks/git history, SQLi/XSS/SSRF/open-redirect/command-injection/path-traversal/mass-assignment, missing auth/Policy middleware (IDOR on orders/invoices/bookings/wishlist), PreventBackHistory & bfcache, finfo upload checks (SVG/double-ext), rate limits, TrxID uniqueness & bcmath price authority, npm audit --omit=dev, composer audit."
+    },
+    {
+      "phase": "S2",
+      "action": "Present severity-ranked findings table (exact file:line, repro, fix, effort). Stop for sign-off before editing Auth/Payments/prod config."
+    },
+    {
+      "phase": "S3",
+      "action": "Fix approved Critical/High items (<=20 files/cycle), verify CSP/HSTS/nosniff/frame-ancestors in BOTH frontend/public/_headers and Cloudflare Pages Function, add regression tests, verify PDPA 2026 §15 notice + consent_pdpa_at logging."
+    }
+  ],
+  "verification": "Re-run php artisan test, npm run test, curl -I headers, npm/composer audit, and log final table in docs/09-security-audit.md + docs/memory.md."
+}
