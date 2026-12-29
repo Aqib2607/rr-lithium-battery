@@ -1,3 +1,8 @@
+## RR Lithium Battery project rules
+- Use this project’s TanStack Start and TanStack Router scaffold; keep business data behind typed mock adapters and add no backend, real authentication, or payment processing unless the owner approves that scope.
+- Mark sample products, prices, specifications, projects, reels, and reviews as `[DEMO]` or `Confirm on enquiry`; never show unsupported dealer or WZPDCL claims.
+- Keep implementation cycles to 20 changed files or fewer unless the owner approves a larger batch.
+
 <!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
